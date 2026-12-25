@@ -1,0 +1,15 @@
+# everything the build makes; the finished tables of the marble head stay, its scan is not included
+build/*
+!build/statue_l.bin
+!build/statue_obj.bin
+!build/statue_m.bin
+!build/statue_t.bin
+!build/statue_r.bin
+!build/statue_w.bin
+!build/statue_dat.inc
+src/*_w.asm
+tools/run
+tools/asar/
+tools/snes9x/
+tools/bsnes-libretro/
+__pycache__/
