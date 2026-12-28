@@ -4,7 +4,7 @@ usage: make_data.py ram.bin ../../impossible.sfc
 
 ram.bin is the console's 128 KB of work memory, saved by an emulator during the
 fire scene. Writes picture.bin (what goes to video memory) and colours.asm.
-Both are already in this folder; this is only here to show where they came from.
+Both are already in this folder; this is only needed to take another picture.
 """
 import sys
 

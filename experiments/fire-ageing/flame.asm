@@ -2,15 +2,7 @@
 ;
 ; The picture is sent to the video chip once and never touched again.
 ; Every dot holds a number that says when it was lit: 128 minus its age.
-; All that moves is one variable, Clock. Read this file from top to bottom.
-;
-; Words used below
-;   register  a fixed address that is wired to a chip instead of memory
-;   DMA       a copying machine: tell it from, to and how many, and it copies
-;             faster than the processor could
-;   vblank    the pause after each picture (60 a second) while the TV beam
-;             travels back up; the video chip only takes new data then
-;   palette   the video chip's list of 256 colours; a dot is a number in it
+; The only thing that moves is one variable, Clock.
 
 lorom
 optimize dp always      ; use the short form for addresses below $100
