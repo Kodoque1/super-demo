@@ -31,10 +31,18 @@ What the captions do not say:
 snes9x and bsnes cores: no missed frame in the 60-a-second part of any scene over a full run, the same picture rates on both. Every place of the man in every frame compared, every depth and stream of the wine, every point of the hair, every dot of the hair's pictures and every colour of the ball in the fire are identical to the models on both cores. Not tried on a real console. The balls' uploads fill almost all of the vertical blank (line 259 of 262).
 
 ## Build
+`tools/setup.sh` fetches and builds asar, the snes9x core and the windowless runner (needs git, gcc, g++, make, cmake; two minutes). Python packages: `pip install numpy scipy opencv-python-headless cairocffi`.
+
 `./build.sh` needs python3 (numpy, scipy, opencv, cairocffi), gcc and asar (`ASAR=path/to/asar`). About a minute. `./build.sh asm` only reassembles. Training and modelling are separate: `cloth/`, `motion/`, `photogrammetry/`, `face/`; their results are in `gen/*.npz`.
 The man, in order: `motion/mkref.py` (target motion; needs the BVH files 09_10 and 88_01 in `motion/data/009` and `088`), `es.py` (finds the push for the flip), `train.py` (needs jax), `pick.py`, `pick2.py` (throws, writes `gen/man_pol.npz`). `policy.npz` is the trained network; earlier rounds in floating point are not included.
 `gen/wine_sim.c`, `gen/hair_sim.c`, `gen/man_sim.c` and the class `Ball` in `gen/fire_ball.py` compute exactly what the console computes.
 The scan of the marble head is not included; without it the finished tables in `build/statue_*` are used.
+
+## Try and check
+- `./shots.sh 4 8 25 fire`: starts at a scene (4 is the fire, 7 the wine, 10 the man), takes 8 stills 25 frames apart, writes `fire.png`. It leaves a ROM that starts there; `./build.sh asm` brings the whole demo back.
+- `python3 check.py tools/snes9x/libretro/snes9x_libretro.so 3700`: missed frames and new pictures a second, for every scene.
+- `python3 check_rays.py`: the chrome balls against a ray trace. Needs the second core: `tools/setup.sh bsnes`.
+- `python3 check_statue.py` needs the scan of the marble head.
 
 ## Credits
 - Face: head model from ICT-FaceKit, USC Institute for Creative Technologies, MIT licence (`face/LICENSE-ICT-FaceKit.txt`). Both people, the talking one and the one with long hair, are invented.
