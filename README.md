@@ -1,6 +1,8 @@
 # IMPOSSIBLE
 A demo for a stock Super Nintendo: 4 MB cartridge, no add-on chip. Twelve techniques in 59 seconds, then it starts again. It plays itself; the pad does nothing.
 
+**It has run on a real Super Nintendo: [see the post by @Pcb_du_der](https://x.com/Pcb_du_der/status/2137426545551761568).** Greetings and a big thank you to Pcb_du_der for testing it!
+
 | scene | what the console works out live | what was worked out beforehand | new pictures a second |
 |---|---|---|---|
 | Chrome balls | which floor square every reflected pixel sees, shadows, balls inside balls, bouncing | where each ball pixel's mirrored ray points | 60 |
@@ -28,7 +30,7 @@ What the captions do not say:
 - The man is simulated flat too, seen from the side; the drawing gives his limbs their depth. Nothing holds him up: without the controller he collapses. The controller is one small matrix for every thirtieth of a second, so it knows what comes next in its own routine (run, stop, backflip, stand) but not that balls will come. The throws were picked from random ones: hard, and survived. After the heavy ball his muscles are switched off. He runs the same way every time because the same numbers go in.
 
 ## Checked
-snes9x and bsnes cores: no missed frame in the 60-a-second part of any scene over a full run, the same picture rates on both. Every place of the man in every frame compared, every depth and stream of the wine, every point of the hair, every dot of the hair's pictures and every colour of the ball in the fire are identical to the models on both cores. Not tried on a real console. The balls' uploads fill almost all of the vertical blank (line 259 of 262).
+snes9x and bsnes cores: no missed frame in the 60-a-second part of any scene over a full run, the same picture rates on both. Every place of the man in every frame compared, every depth and stream of the wine, every point of the hair, every dot of the hair's pictures and every colour of the ball in the fire are identical to the models on both cores. These checks were made on emulators; the test on a real console is Pcb_du_der's, linked at the top. The balls' uploads fill almost all of the vertical blank (line 259 of 262).
 
 ## Build
 `./build.sh` needs python3 (numpy, scipy, opencv, cairocffi), gcc and asar (`ASAR=path/to/asar`). About a minute. `./build.sh asm` only reassembles. Training and modelling are separate: `cloth/`, `motion/`, `photogrammetry/`, `face/`; their results are in `gen/*.npz`.
