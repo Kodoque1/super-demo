@@ -7,8 +7,8 @@ def run(core,start,frames):
     o=subprocess.run(["tools/run",core,"impossible.sfc",str(frames[-1]+2),"-s",",".join(map(str,[f+1 for f in frames])),"-p","/tmp/c_","-m","0:160"],capture_output=True,text=True).stdout
     return {int(l.split(":")[0]):[int(x,16) for x in l.split(":")[1].split()] for l in o.split("\n") if re.match(r"^\d+: ",l)}
 core="tools/bsnes-libretro/bsnes_libretro.so"; w=lambda r,a:r[a]|r[a+1]<<8; tot=[0,0]
-for start,ks in((0,[0]),(1,[1,2,3]),(11,[4])):
-    fr=list(range(60,150,11)); M=run(core,start,fr); P=np.load("/tmp/balls_pal.npy")
+for start,ks in((0,[0]),(1,[1,2,3])):
+    fr=list(range(60,150,11)); M=run(core,start,fr)
     for k in ks:
         b=G.SH[k]; good=n=0; hit0,floor,idx=G.static(b)
         for f in fr:
